@@ -1,0 +1,4 @@
+#view PowerShell version
+$PSVersionTable
+#or
+$PSVersionTable.PSVersion

@@ -1,0 +1,12 @@
+{
+    "Data1": "update_password.ps1",
+    "Data2": "# Update the password for a user in a text file where the password is located 2 lines above the username.\n# Configuración de archivos y datos\n$rutaArchivo = \"C:\\ruta\\tu_archivo.txt\"\n$usuarioBuscar = \"nombre_del_usuario\"\n$nuevoPassword = \"NuevoPassword2026\"\n\n# Leer todo el contenido del archivo como un arreglo de líneas\n$lineas = Get-Content -Path $rutaArchivo\n$usuarioEncontrado = $false\n\n# Recorrer el archivo línea por línea\nfor ($i = 0; $i -lt $lineas.Count; $i++) {\n    if ($lineas[$i] -eq $usuarioBuscar) {\n        # Calcular el índice de la línea donde se encuentra la contraseña (2 líneas antes)\n        $indicePassword = $i - 2\n        # Verificar que el índice sea válido (mayor o igual a cero)\n        if ($indicePassword -ge 0) {\n            $lineas[$indicePassword] = $nuevoPassword\n            $usuarioEncontrado = $true\n            Write-Host \"Contraseña actualizada con éxito para el usuario '$usuarioBuscar'.\" -ForegroundColor Green\n        } else {\n            Write-Warning \"Se encontró al usuario, pero no existen 2 líneas previas para modificar.\"\n        }\n    }\n}\n\n# Guardar los cambios de vuelta en el archivo de texto\n$lineas | Set-Content -Path $rutaArchivo\n\nif ($usuarioEncontrado) {\n    Write-Host \"Actualización completada para el usuario '$usuarioBuscar'.\" -ForegroundColor Green\n} else {\n    Write-Warning \"El usuario '$usuarioBuscar' no fue encontrado en el archivo.\"\n}"
+    "Data3": "update_password.ps2"
+	"MaskedPassword": "Co**************23"
+	"Password": "ContrasenaFalsa123"
+    "Data4": "update_password.ps3"
+    "Username": "CosmeFulanito"
+    "Data5": "true"
+    "Data6": "errors"
+    "Data7": "null"
+}
