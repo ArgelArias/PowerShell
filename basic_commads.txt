@@ -2,3 +2,84 @@
 $PSVersionTable
 #or
 $PSVersionTable.PSVersion
+#or
+$Host
+#or
+$Host.Version
+
+#see network configuration
+ipçonfig
+
+#create a directory
+md <dir_name>
+
+#list the services
+Get-Service
+
+#get a service by name
+Get-Service -Name <ServiceName>
+
+#stop a service
+Stop-Service -Name <ServiceName>
+
+#start a service
+Start-Service -Name <ServiceName>
+
+#list all the services that are running
+Get-Service | Where-Object {$_.Status -eq "Running"}
+
+#list the local users
+Get-LocalUser
+
+#chance the description of a user
+Set-LocalUser -Name "<userName>" -Description "Cool description of the account."
+
+#chance the password of a user
+$Password = Read-Host -AsSecureString #this will not show what you're tipying
+$UserAccount = Get-LocalUser -Name "<userName>"
+$UserAccount | Set-LocalUser -Password $Password
+
+#man Linux alike of powershell
+#first update the help like a yum update or apt update
+Update-Help
+#then use it
+Get-Help -Name <CmdLet>
+#example
+Get-Help -Name Get-Service
+
+#get examples of the CmdLet
+Get-Help -Name <CmdLet> -Examples
+
+#get the help in another format
+Get-Help Format-Table -Detailed
+Get-Help Format-Table -Full
+
+#enable and disable a local user
+Enable-LocalUser -Name '<userName>'
+Disable-LocalUser -Name '<userName>'
+
+#get the list of commands installed
+Get-Command
+Get-Command -Name Get-Service
+
+#pipelines, just like in Linux
+#start/stop a service using pipelines
+Get-Service -Name <ServiceName> | Start-Service
+Get-Service -Name <ServiceName> | Stop-Service
+
+#get a file
+Get-Item -Path '<path>'
+
+#get all the files inside a directory
+Get-ChildItem -Path '<path>'
+
+#copy a file
+Copy-Item -Path "<sourceFilePath>" -Destination "<destinationPath>"
+#or using pipelines
+Get-Item -Path '<path>' | Copy-Item -Destination "<destinationPath>"
+
+#copy all the files from a directory to another
+Get-ChildItem -Path '<path>' | Copy-Item -Destination "<destinationPath>"
+
+#write into a file
+<what you want to put in the file> | Out-File -FilePath '<filePath>'
