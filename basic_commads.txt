@@ -89,3 +89,48 @@ Get-Service | Format-Table
 Get-Service | Format-Table -AutoSize
 #List format will display all the properties of the object
 Get-Service | Format-List
+
+#get the methods and properties of and object
+<get-cmdlet> | Get-Member
+#example
+
+#filter when there is no -property flag in the cmdlet
+<get-cmdlet> | Where-Object { $PSItem.<property> -eq <value> }
+#example
+Get-Service | Where-Object { $PSItem.Status -eq "Running" }
+Get-Service | Get-Member
+
+#head and tail Linux alike
+#head
+<get-cmdlet> | Select-Object -First 5
+#example
+Get-Service | Select-Object -First 5
+#tail
+<get-cmdlet> | Select-Object -Last 5
+#example
+Get-Service | Select-Object -Last 5
+
+#more Select-Object commands examples
+Get-Service | Select-Object -Property Name
+Get-Service | Select-Object -Property Name,Status
+Get-Service | Select-Object -Property Name,Status | Format-List
+
+#create a new local user account with no password, . Also, set the account to never expire.
+New-localuser -Name "testUser" -NoPassword -FullName "Test User" -Description "Test user for lab" -AccountNeverExpires
+
+#remove the user account created in the previous step.
+Remove-LocalUser -Name "testUser"
+
+#sort the output
+<get-cmdlet> | Sort-Object -Property <PropertyName> -Descending
+#example
+Get-LocalUser | Sort-Object -Property Name -Desccending
+
+#export output to a csv file
+<get-cmdlet> | Export-Csv -Path <filepath>
+#examples
+Get-LocalUser | Export-Csv -Path 'c:\test\test.csv'
+Get-LocalUser | Export-Csv -Path 'c:\test\test.csv' -NoTypeInformation #exclude the Object information from Windows
+Get-LocalUser | Export-Csv -Path 'c:\test\test.csv' -NoTypeInformation -Delimiter '_||_'
+Get-LocalUser | Select-Object -Property name,description | Export-Csv -Path 'c:\test\test.csv' -NoTypeInformation
+Get-Service | Select-Object -Property name,status | Export-Csv -Path 'c:\test\tes.csv' -NoTypeInformation
