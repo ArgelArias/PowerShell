@@ -10,6 +10,11 @@ $Host.Version
 #see network configuration
 ipçonfig
 
+#create a new file
+New-File <filename>
+#multiple files
+New-File <filename1>, <filename2>
+
 #create a directory
 md <dir_name>
 
