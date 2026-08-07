@@ -22,8 +22,11 @@ rm -Force .\mydir\*txt
 #create 2 text files
 new-item -Force mydir/1.txt, mydir/2.txt
 
+#create a directory called Moved
+md -Force ./Moved | out-null
+
 #move all txt files in mydir to a directory called Moved
-Move-Item -Force .\mydir\*txt .\Moved
+Move-Item -Force .\mydir\*txt .\Moved\
 
 #create 2 sale users
 'User1', 'User2' | ForEach-Object { New-localuser -Name $_ -NoPassword -FullName $_ -Description "Sales" -AccountNeverExpires }
